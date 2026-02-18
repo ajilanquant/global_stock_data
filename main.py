@@ -12,73 +12,53 @@ from googleapiclient.http import MediaIoBaseUpload
 
 
 # =========================
-# STOCK UNIVERSE
+# FOREX UNIVERSE
 # =========================
 symbol_map = {
-    "^NSEI": ("Nifty", "Nifty 50"),
-    "RELIANCE.NS": ("Nifty", "Reliance Industries"),
-    "HDFCBANK.NS": ("Nifty", "HDFC Bank"),
-    "ICICIBANK.NS": ("Nifty", "ICICI Bank"),
-    "INFY.NS": ("Nifty", "Infosys"),
-    "ITC.NS": ("Nifty", "ITC"),
-    "TCS.NS": ("Nifty", "TCS"),
-    "LT.NS": ("Nifty", "Larsen & Toubro"),
-    "BHARTIARTL.NS": ("Nifty", "Bharti Airtel"),
-    "AXISBANK.NS": ("Nifty", "Axis Bank"),
-    "SBIN.NS": ("Nifty", "State Bank of India"),
+    # --- United States ---
+    "^GSPC": ("US", "Index", "S&P 500"),
+    "^DJI": ("US", "Index", "Dow Jones"),
+    "^IXIC": ("US", "Index", "Nasdaq"),
+    "^VIX": ("US", "Index", "VIX"),
+    "AAPL": ("US", "Technology", "Apple"),
+    "MSFT": ("US", "Technology", "Microsoft"),
+    "GOOGL": ("US", "Technology", "Alphabet"),
+    "AMZN": ("US", "Technology", "Amazon"),
+    "NVDA": ("US", "Technology", "NVIDIA"),
+    "META": ("US", "Technology", "Meta Platforms"),
+    "TSLA": ("US", "Automotive", "Tesla"),
+    "JPM": ("US", "Financials", "JPMorgan Chase"),
+    "BAC": ("US", "Financials", "Bank of America"),
+    "GS": ("US", "Financials", "Goldman Sachs"),
+    "WFC": ("US", "Financials", "Wells Fargo"),
+    "JNJ": ("US", "Healthcare", "Johnson & Johnson"),
+    "PFE": ("US", "Healthcare", "Pfizer"),
+    "MRK": ("US", "Healthcare", "Merck"),
+    "UNH": ("US", "Healthcare", "UnitedHealth Group"),
 
-    "KOTAKBANK.NS": ("Financial Services", "Kotak Mahindra Bank"),
-    "BAJFINANCE.NS": ("Financial Services", "Bajaj Finance"),
-    "BAJAJFINSV.NS": ("Financial Services", "Bajaj Finserv"),
-    "HDFCLIFE.NS": ("Financial Services", "HDFC Life"),
-    "SBILIFE.NS": ("Financial Services", "SBI Life"),
+    # --- Europe ---
+    "^FTSE": ("UK", "Index", "FTSE 100"),
+    "AZN.L": ("UK", "Healthcare", "AstraZeneca"),
+    "BP.L": ("UK", "Energy", "BP"),
+    "HSBA.L": ("UK", "Financials", "HSBC"),
+    "GSK.L": ("UK", "Healthcare", "GSK"),
 
-    "HCLTECH.NS": ("Information Technology", "HCL Technologies"),
-    "WIPRO.NS": ("Information Technology", "Wipro"),
-    "TECHM.NS": ("Information Technology", "Tech Mahindra"),
-    "LTIM.NS": ("Information Technology", "LTIMindtree"),
-    "TATAELXSI.NS": ("Information Technology", "Tata Elxsi"),
+    "^FCHI": ("France", "Index", "CAC 40"),
+    "OR.PA": ("France", "Consumer", "L’Oréal"),
+    "MC.PA": ("France", "Consumer", "LVMH"),
+    "BNP.PA": ("France", "Financials", "BNP Paribas"),
+    "AIR.PA": ("France", "Industrials", "Airbus"),
 
-    "HINDUNILVR.NS": ("Consumer Goods", "Hindustan Unilever"),
-    "NESTLEIND.NS": ("Consumer Goods", "Nestle India"),
-    "BRITANNIA.NS": ("Consumer Goods", "Britannia"),
-    "TATACONSUM.NS": ("Consumer Goods", "Tata Consumer Products"),
-    "DABUR.NS": ("Consumer Goods", "Dabur India"),
+    "^GDAXI": ("Germany", "Index", "DAX"),
+    "BMW.DE": ("Germany", "Automotive", "BMW"),
+    "SAP.DE": ("Germany", "Technology", "SAP"),
+    "DBK.DE": ("Germany", "Financials", "Deutsche Bank"),
+    "DTE.DE": ("Germany", "Telecom", "Deutsche Telekom"),
 
-    "MARUTI.NS": ("Automobiles", "Maruti Suzuki"),
-    "M&M.NS": ("Automobiles", "Mahindra & Mahindra"),
-    "TATAMOTORS.NS": ("Automobiles", "Tata Motors"),
-    "BAJAJ-AUTO.NS": ("Automobiles", "Bajaj Auto"),
-    "HEROMOTOCO.NS": ("Automobiles", "Hero MotoCorp"),
-
-    "ULTRACEMCO.NS": ("Construction", "UltraTech Cement"),
-    "GRASIM.NS": ("Construction", "Grasim Industries"),
-    "SHREECEM.NS": ("Construction", "Shree Cement"),
-    "DLF.NS": ("Construction", "DLF"),
-    "AMBUJACEM.NS": ("Construction", "Ambuja Cements"),
-
-    "NTPC.NS": ("Energy", "NTPC"),
-    "POWERGRID.NS": ("Energy", "Power Grid"),
-    "ONGC.NS": ("Energy", "ONGC"),
-    "BPCL.NS": ("Energy", "BPCL"),
-    "IOC.NS": ("Energy", "IOC"),
-
-    "SUNPHARMA.NS": ("Pharmaceuticals", "Sun Pharma"),
-    "DRREDDY.NS": ("Pharmaceuticals", "Dr. Reddy's"),
-    "CIPLA.NS": ("Pharmaceuticals", "Cipla"),
-    "DIVISLAB.NS": ("Pharmaceuticals", "Divi's Labs"),
-    "APOLLOHOSP.NS": ("Pharmaceuticals", "Apollo Hospitals"),
-
-    "TATASTEEL.NS": ("Metals", "Tata Steel"),
-    "JSWSTEEL.NS": ("Metals", "JSW Steel"),
-    "HINDALCO.NS": ("Metals", "Hindalco"),
-    "COALINDIA.NS": ("Metals", "Coal India"),
-    "VEDL.NS": ("Metals", "Vedanta"),
-
-    "IDEA.NS": ("Telecommunication", "Vodafone Idea"),
-    "TATACOMM.NS": ("Telecommunication", "Tata Communications"),
-    "INDUSTOWER.NS": ("Telecommunication", "Indus Towers"),
-    "TEJASNET.NS": ("Telecommunication", "Tejas Networks"),
+    # --- Australia ---
+    "^AXJO": ("Australia", "Index", "ASX 200"),
+    "BHP.AX": ("Australia", "Metals", "BHP"),
+    "CBA.AX": ("Australia", "Financials", "Commonwealth Bank"),
 }
 
 
@@ -86,7 +66,6 @@ symbol_map = {
 # GOOGLE DRIVE HELPERS
 # =========================
 def safe_drive_name(name: str) -> str:
-    """Replace characters that break Drive query syntax"""
     return name.replace("'", "’")
 
 
@@ -143,17 +122,22 @@ def get_or_create_folder(service, name, parent_id):
 # MAIN PIPELINE
 # =========================
 def main():
-    ist = pytz.timezone("Asia/Kolkata")
-    now_ist = datetime.now(ist)
+
+    utc = pytz.UTC
+    now_utc = datetime.now(utc)
 
     print("=" * 60)
-    print("JOB STARTED AT (IST):", now_ist)
+    print("FOREX JOB STARTED (UTC):", now_utc)
     print("=" * 60)
 
-    target_date_str = now_ist.strftime("%Y-%m-%d")
+    # Always pull previous day
+    yesterday = (now_utc - timedelta(days=1)).date()
+
+    start_date = yesterday.strftime("%Y-%m-%d")
+    end_date = (yesterday + timedelta(days=1)).strftime("%Y-%m-%d")
+
     drive_service = get_drive_service()
-
-    ROOT_FOLDER_NAME = "Market_60"
+    ROOT_FOLDER_NAME = "Forex_Market_Data"
 
     # Ensure root folder exists
     root_query = (
@@ -176,49 +160,56 @@ def main():
             fields="id",
         ).execute()["id"]
 
-    for symbol, (sector, company) in symbol_map.items():
+    for symbol, (sector, pair_name) in symbol_map.items():
         try:
-            print(f"\n📥 {company} ({symbol}) | {sector} | {target_date_str}")
+            print(f"\n📥 Downloading {pair_name} ({symbol}) | {start_date}")
 
             df = yf.download(
                 symbol,
                 interval="1m",
-                start=target_date_str,
-                end=(now_ist + timedelta(days=1)).strftime("%Y-%m-%d"),
+                start=start_date,
+                end=end_date,
                 progress=False,
+                auto_adjust=False,
             )
 
             if df.empty:
-                print("⚠️ No data available")
+                print("⚠️ No data returned")
                 continue
 
+            # Ensure UTC timezone
             if df.index.tzinfo is None:
-                df.index = df.index.tz_localize("UTC").tz_convert(ist)
-            else:
-                df.index = df.index.tz_convert(ist)
+                df.index = df.index.tz_localize("UTC")
 
             df.reset_index(inplace=True)
 
-            sector_id = get_or_create_folder(drive_service, sector, root_folder_id)
-            company_id = get_or_create_folder(drive_service, company, sector_id)
+            # Basic sanity check (~1440 minutes expected)
+            if len(df) < 1000:
+                print(f"⚠️ Low row count ({len(df)} rows) - possible incomplete data")
 
-            filename = f"{symbol.replace('^','').replace('.','_')}_{now_ist.strftime('%Y_%m_%d')}.parquet"
+            # Create Drive folders
+            sector_id = get_or_create_folder(drive_service, sector, root_folder_id)
+            pair_id = get_or_create_folder(drive_service, pair_name, sector_id)
+
+            filename = f"{symbol.replace('=','')}_{start_date.replace('-','_')}.parquet"
 
             buffer = io.BytesIO()
             df.to_parquet(buffer, index=False)
             buffer.seek(0)
 
             media = MediaIoBaseUpload(
-                buffer, mimetype="application/octet-stream", resumable=False
+                buffer,
+                mimetype="application/octet-stream",
+                resumable=False,
             )
 
             drive_service.files().create(
-                body={"name": filename, "parents": [company_id]},
+                body={"name": filename, "parents": [pair_id]},
                 media_body=media,
                 fields="id",
             ).execute()
 
-            print(f"✅ Uploaded → {sector}/{company}/{filename}")
+            print(f"✅ Uploaded → {sector}/{pair_name}/{filename}")
 
         except Exception as e:
             print(f"❌ Failed for {symbol}: {e}")
