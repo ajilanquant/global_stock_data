@@ -137,7 +137,7 @@ def main():
     end_date = (yesterday + timedelta(days=1)).strftime("%Y-%m-%d")
 
     drive_service = get_drive_service()
-    ROOT_FOLDER_NAME = "Forex_Market_Data"
+    ROOT_FOLDER_NAME = "Global"
 
     # Ensure root folder exists
     root_query = (
