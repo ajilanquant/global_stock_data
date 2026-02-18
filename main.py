@@ -12,7 +12,7 @@ from googleapiclient.http import MediaIoBaseUpload
 
 
 # =========================
-# FOREX UNIVERSE
+# GLOBAL MARKET UNIVERSE
 # =========================
 symbol_map = {
     # --- United States ---
@@ -127,10 +127,10 @@ def main():
     now_utc = datetime.now(utc)
 
     print("=" * 60)
-    print("FOREX JOB STARTED (UTC):", now_utc)
+    print("GLOBAL MARKET JOB STARTED (UTC):", now_utc)
     print("=" * 60)
 
-    # Always pull previous day
+    # Pull previous day
     yesterday = (now_utc - timedelta(days=1)).date()
 
     start_date = yesterday.strftime("%Y-%m-%d")
@@ -160,9 +160,9 @@ def main():
             fields="id",
         ).execute()["id"]
 
-    for symbol, (sector, pair_name) in symbol_map.items():
+    for symbol, (country, sector, company) in symbol_map.items():
         try:
-            print(f"\n📥 Downloading {pair_name} ({symbol}) | {start_date}")
+            print(f"\n📥 Downloading {company} ({symbol}) | {start_date}")
 
             df = yf.download(
                 symbol,
@@ -177,21 +177,20 @@ def main():
                 print("⚠️ No data returned")
                 continue
 
-            # Ensure UTC timezone
             if df.index.tzinfo is None:
                 df.index = df.index.tz_localize("UTC")
 
             df.reset_index(inplace=True)
 
-            # Basic sanity check (~1440 minutes expected)
-            if len(df) < 1000:
-                print(f"⚠️ Low row count ({len(df)} rows) - possible incomplete data")
+            if len(df) < 100:
+                print(f"⚠️ Low row count ({len(df)} rows)")
 
-            # Create Drive folders
-            sector_id = get_or_create_folder(drive_service, sector, root_folder_id)
-            pair_id = get_or_create_folder(drive_service, pair_name, sector_id)
+            # Create folder hierarchy
+            country_id = get_or_create_folder(drive_service, country, root_folder_id)
+            sector_id = get_or_create_folder(drive_service, sector, country_id)
+            company_id = get_or_create_folder(drive_service, company, sector_id)
 
-            filename = f"{symbol.replace('=','')}_{start_date.replace('-','_')}.parquet"
+            filename = f"{symbol.replace('^','').replace('.','_')}_{start_date.replace('-','_')}.parquet"
 
             buffer = io.BytesIO()
             df.to_parquet(buffer, index=False)
@@ -204,12 +203,12 @@ def main():
             )
 
             drive_service.files().create(
-                body={"name": filename, "parents": [pair_id]},
+                body={"name": filename, "parents": [company_id]},
                 media_body=media,
                 fields="id",
             ).execute()
 
-            print(f"✅ Uploaded → {sector}/{pair_name}/{filename}")
+            print(f"✅ Uploaded → {country}/{sector}/{company}/{filename}")
 
         except Exception as e:
             print(f"❌ Failed for {symbol}: {e}")
